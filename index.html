@@ -2,6 +2,16 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1698129235246281');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Panes Sin TACC en Casa',content_type:'product',value:17,currency:'USD'});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Horno Libre — Panes Sin TACC en Casa | 160 recetas + guía</title>
 <meta name="description" content="Panes Sin TACC en Casa: 7 PDFs digitales con 160 recetas y guía de sustituciones. Método Miga Viva para lograr miga blanda en tu horno. Acceso inmediato y garantía de 7 días.">
@@ -516,31 +526,11 @@ dialog#lightbox .close{position:absolute;top:10px;right:10px;width:42px;height:4
 (function(){
   "use strict";
 
-  /* ===== Meta Pixel (se activa solo con un ID real) ===== */
-  var META_PIXEL_ID = "1698129235246281";
-  var pixelReady = false;
-  if (/^\d{5,}$/.test(META_PIXEL_ID)) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-      (window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", META_PIXEL_ID);
-    window.fbq("track", "PageView");
-    window.fbq("track", "ViewContent", {
-      content_name: "Panes Sin TACC en Casa",
-      content_type: "product",
-      value: 17,
-      currency: "USD"
-    });
-    pixelReady = true;
-  }
-
-  /* InitiateCheckout: solo en el CTA principal y solo con Pixel real */
+  /* Meta Pixel inicializado no topo do head; InitiateCheckout só no CTA principal */
   var checkout = document.getElementById("cta-checkout");
   if (checkout) {
     checkout.addEventListener("click", function(){
-      if (pixelReady && typeof window.fbq === "function") {
+      if (typeof window.fbq === "function") {
         window.fbq("track", "InitiateCheckout", {
           content_name: "Panes Sin TACC en Casa",
           value: 17,
