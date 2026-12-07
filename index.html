@@ -82,6 +82,26 @@ header{position:sticky;top:0;z-index:80;background:rgba(7,5,4,.88);backdrop-filt
 .price-note{max-width:620px;margin:10px auto 0;color:var(--muted);font-size:.88rem}
 @media(min-width:860px){.trust-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.hero h1{font-size:clamp(2.9rem,14vw,4.6rem)}.btn-big{white-space:normal;line-height:1.15}.stack li{grid-template-columns:44px 1fr}.stack .val,.stack .free{grid-column:2;justify-self:start}.total-row{gap:16px}.price{font-size:clamp(5rem,28vw,7rem)}}
+
+/* Precio / CTA premium */
+.offer-card{border-color:rgba(255,181,46,.38);background:radial-gradient(620px 340px at 50% 100%,rgba(255,122,0,.13),transparent 68%),linear-gradient(180deg,#1d130b,#100b07);box-shadow:0 44px 110px rgba(0,0,0,.62)}
+.stack li{border-bottom:1px solid rgba(255,209,102,.1)}
+.free-tag{margin-left:9px;padding:4px 8px;border:1px solid rgba(255,181,46,.55);background:transparent;color:var(--amber2);font-size:.62rem;letter-spacing:.1em}
+.stack .free{padding:0;background:none;box-shadow:none;color:var(--amber);font-family:var(--sans);font-size:.78rem;font-weight:900;letter-spacing:.14em}
+.total-row{padding:20px 0 0;color:var(--cream2);font-size:.96rem}.total-row strong{color:var(--cream);font-weight:800}
+.price-box{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:36px;margin-top:28px;padding:34px 0 8px;border-top:1px solid rgba(255,209,102,.16);text-align:left}
+.price-main span{display:block;color:var(--muted);font-size:.74rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.price{display:flex;align-items:flex-start;gap:10px;margin-top:6px;font-size:clamp(6rem,13vw,8.6rem);line-height:.82;color:#ffc233;text-shadow:0 18px 54px rgba(255,145,0,.28)}
+.price small{margin-top:.22em;font-family:var(--sans);font-size:.18em;font-weight:900;letter-spacing:.08em;color:var(--cream)}
+.price-points{list-style:none;display:grid;gap:13px;padding-left:30px;border-left:1px solid rgba(255,209,102,.16);color:var(--cream2);font-size:1rem;font-weight:750}
+.price-points li{display:flex;align-items:center;gap:11px}.price-points li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px rgba(255,181,46,.75)}
+.price-note{max-width:none;margin:18px 0 0;text-align:left;color:var(--muted);font-size:.86rem}.price-note strong{color:var(--cream2)}
+.offer-cta{margin-top:26px;text-align:left}
+#cta-checkout{width:100%;min-height:74px;justify-content:space-between;padding:12px 12px 12px 30px;border-radius:20px;font-size:clamp(1rem,2.5vw,1.22rem);letter-spacing:.04em;text-transform:uppercase}
+.cta-arrow{display:grid;place-items:center;width:50px;height:50px;flex:0 0 50px;border-radius:14px;background:#241100;color:#ffc233;font-size:1.45rem;line-height:1}
+.offer-notes{justify-content:flex-start;gap:8px 22px;margin-top:18px;font-size:.86rem}.offer-notes span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:9px;border-radius:50%;background:var(--amber);vertical-align:middle}
+#cta-checkout::after{opacity:.28}
+@media(max-width:640px){.price-box{grid-template-columns:1fr;gap:24px;padding-top:28px}.price{font-size:clamp(5.8rem,30vw,7.4rem)}.price-points{display:flex;flex-wrap:wrap;gap:10px 18px;padding:20px 0 0;border-left:0;border-top:1px solid rgba(255,209,102,.14);font-size:.92rem}.price-note{line-height:1.5}#cta-checkout{min-height:68px;padding-left:22px}.cta-arrow{width:44px;height:44px;flex-basis:44px}.free-tag{display:inline-flex;margin:6px 0 0}.stack .free{grid-column:2}}
 @media(max-width:860px){.sticky-cta{display:block;transform:translateY(130%);opacity:0;pointer-events:none}.sticky-cta.show{transform:none;opacity:1;pointer-events:auto}.sticky-cta.hide{transform:translateY(130%);opacity:0;pointer-events:none}.brand-text small{display:none}.btn-head{padding:10px 16px}.hero{padding-top:28px}.hero h1{font-size:clamp(3.35rem,15vw,5.2rem)}.hero-video{aspect-ratio:4/4.7}.hero-stamp{left:14px;bottom:14px}.demo-tabs{display:flex;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.demo-tab{flex:0 0 158px;scroll-snap-align:start;align-items:flex-start}.demo-tab img{width:42px;height:58px}.guide-table th:nth-child(3),.guide-table td:nth-child(3){display:none}.covers-head{display:block}.covers-head p{margin-top:8px}.content-card{grid-template-columns:68px 1fr auto}.content-card img{width:68px;height:94px}.stack li{grid-template-columns:48px 1fr auto}.stack img{width:48px;height:66px}.guarantee{align-items:flex-start}}
 @media(min-width:760px){.stats-grid{grid-template-columns:repeat(4,1fr)}.demo-tabs{grid-template-columns:repeat(4,1fr)}.page-grid{grid-template-columns:.82fr 1.18fr}.method-grid,.access-grid{grid-template-columns:repeat(2,1fr)}.contents-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1020px){.hero-grid{grid-template-columns:1.02fr .98fr}.split{grid-template-columns:1fr 1fr}.split.rev .media-card{order:-1}.demo-shell{grid-template-columns:300px 1fr}.demo-tabs{grid-template-columns:1fr}.method-grid,.access-grid{grid-template-columns:repeat(4,1fr)}footer{padding-bottom:48px}}
@@ -288,9 +308,9 @@ header{position:sticky;top:0;z-index:80;background:rgba(7,5,4,.88);backdrop-filt
 <li><img data-asset="cover-07.jpg" alt="" loading="lazy"><span><b>15 postres</b> sin azúcar agregada<span class="free-tag">Bonus gratis</span><small>PDF 07 · el antojo dulce, cubierto</small></span><span class="free">GRATIS</span></li>
 </ul>
 <div class="total-row"><span>Pack completo + 3 bonus exclusivos</span><strong>Todo incluido</strong></div>
-<div class="price-box" id="precio"><p class="anchor">Tu inversión hoy</p><p class="price"><small>US$</small>17</p><p class="once">Un solo pago · Sin mensualidad · Acceso inmediato · Garantía de 7 días</p><p class="price-note">En Hotmart lo vas a ver como <strong>Panes Sin TACC en Casa</strong>. El importe final en tu moneda y los medios de pago se confirman antes de pagar.</p></div>
-<div class="offer-cta"><a id="cta-checkout" class="btn btn-amber btn-big checkout-link" href="https://pay.hotmart.com/C108837192T">ACCEDER AL PACK COMPLETO →</a>
-<div class="offer-notes"><span>Pago seguro por Hotmart</span><span>Producto 100 % digital</span><span>Sin cobros recurrentes</span><span>Garantía de 7 días</span></div></div>
+<div class="price-box" id="precio"><div class="price-main"><span>Pack completo</span><p class="price"><small>US$</small>17</p></div><ul class="price-points"><li>Un solo pago</li><li>Acceso inmediato</li><li>Garantía de 7 días</li></ul></div><p class="price-note">En Hotmart: <strong>Panes Sin TACC en Casa</strong> · importe final en tu moneda antes de pagar.</p>
+<div class="offer-cta"><a id="cta-checkout" class="btn btn-amber btn-big checkout-link" href="https://pay.hotmart.com/C108837192T"><span>Acceder al pack completo</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+<div class="offer-notes"><span>Pago seguro por Hotmart</span><span>100 % digital</span><span>Sin cobros recurrentes</span></div></div>
 </div>
 </div></section>
 
@@ -324,7 +344,7 @@ header{position:sticky;top:0;z-index:80;background:rgba(7,5,4,.88);backdrop-filt
 <span class="eyebrow">Tu horno. Tu mesa. Tu pan.</span>
 <h2>Tu próximo pan puede salir<br><em>de tu horno.</em></h2>
 <p class="lead" style="margin:0 auto 32px">160 recetas + 3 regalos exclusivos, en 7 PDFs digitales con acceso inmediato y garantía de 7 días.</p>
-<a class="btn btn-amber btn-big checkout-link" href="https://pay.hotmart.com/C108837192T">ACCEDER AL PACK COMPLETO →</a>
+<a class="btn btn-amber btn-big checkout-link" href="https://pay.hotmart.com/C108837192T"><span>Acceder al pack completo</span><span class="cta-arrow" aria-hidden="true">→</span></a>
 </div></section>
 </main>
 
