@@ -123,9 +123,9 @@ header{position:sticky;top:0;z-index:80;background:rgba(7,5,4,.88);backdrop-filt
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>SIN TACC</span><span>SIN LECHE</span><span>SIN AZÚCAR AGREGADA</span><span>160 RECETAS</span><span>MÉTODO MIGA VIVA</span><span>ACCESO INMEDIATO</span><span>SIN TACC</span><span>SIN LECHE</span><span>SIN AZÚCAR AGREGADA</span><span>160 RECETAS</span><span>MÉTODO MIGA VIVA</span><span>ACCESO INMEDIATO</span></div></div>
 
 <div class="stats"><div class="wrap stats-grid">
-<div class="stat rv"><strong data-count="160">160</strong><span>recetas</span></div>
-<div class="stat rv" data-delay="1"><strong data-count="7">7</strong><span>PDFs digitales</span></div>
-<div class="stat rv" data-delay="2"><strong data-count="3">3</strong><span>bonus exclusivos</span></div>
+<div class="stat rv"><strong>160</strong><span>recetas</span></div>
+<div class="stat rv" data-delay="1"><strong>7</strong><span>PDFs digitales</span></div>
+<div class="stat rv" data-delay="2"><strong>3</strong><span>bonus exclusivos</span></div>
 <div class="stat rv" data-delay="3"><strong>7 días</strong><span>de garantía</span></div>
 </div></div>
 
@@ -288,7 +288,7 @@ header{position:sticky;top:0;z-index:80;background:rgba(7,5,4,.88);backdrop-filt
 <li><img data-asset="cover-07.jpg" alt="" loading="lazy"><span><b>15 postres</b> sin azúcar agregada<span class="free-tag">Bonus gratis</span><small>PDF 07 · el antojo dulce, cubierto</small></span><span class="free">GRATIS</span></li>
 </ul>
 <div class="total-row"><span>Pack completo + 3 bonus exclusivos</span><strong>Todo incluido</strong></div>
-<div class="price-box" id="precio"><p class="anchor">Tu inversión hoy</p><p class="price"><small>US$</small>17</p><p class="ars-reference" id="ars-reference" hidden></p><p class="once">Un solo pago · Sin mensualidad · Acceso inmediato · Garantía de 7 días</p><p class="price-note">Hotmart muestra el importe final y los medios de pago disponibles antes de confirmar la compra.</p></div>
+<div class="price-box" id="precio"><p class="anchor">Tu inversión hoy</p><p class="price"><small>US$</small>17</p><p class="once">Un solo pago · Sin mensualidad · Acceso inmediato · Garantía de 7 días</p><p class="price-note">En Hotmart lo vas a ver como <strong>Panes Sin TACC en Casa</strong>. El importe final en tu moneda y los medios de pago se confirman antes de pagar.</p></div>
 <div class="offer-cta"><a id="cta-checkout" class="btn btn-amber btn-big checkout-link" href="https://pay.hotmart.com/C108837192T">ACCEDER AL PACK COMPLETO →</a>
 <div class="offer-notes"><span>Pago seguro por Hotmart</span><span>Producto 100 % digital</span><span>Sin cobros recurrentes</span><span>Garantía de 7 días</span></div></div>
 </div>
@@ -343,29 +343,12 @@ header{position:sticky;top:0;z-index:80;background:rgba(7,5,4,.88);backdrop-filt
 document.querySelectorAll(".checkout-link").forEach(function(link){link.addEventListener("click",function(){if(typeof window.fbq==="function"){window.fbq("track","InitiateCheckout",{content_name:"Panes Sin TACC en Casa",value:17,currency:"USD"});}});});
 
 
-var arsReference=document.getElementById("ars-reference");
-if(arsReference&&window.fetch){
- fetch("/api/cotizacion",{headers:{"Accept":"application/json"}})
-  .then(function(response){if(!response.ok)throw new Error("quote");return response.json();})
-  .then(function(data){
-   var rate=Number(data&&data.venta);
-   if(!rate||rate<100)return;
-   var amount=Math.round(17*rate);
-   arsReference.textContent="Referencia aproximada: ARS "+amount.toLocaleString("es-AR")+" según el dólar oficial de venta. El importe final lo confirma Hotmart antes de pagar.";
-   arsReference.hidden=false;
-  })
-  .catch(function(){arsReference.hidden=true;});
-}
 
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var revealEls=document.querySelectorAll(".rv");
 if(reduced||!("IntersectionObserver" in window)){revealEls.forEach(function(el){el.classList.add("in");});}
 else{var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in");io.unobserve(entry.target);}});},{threshold:.1,rootMargin:"0px 0px -6% 0px"});revealEls.forEach(function(el){io.observe(el);});}
 
-var counters=document.querySelectorAll("[data-count]");
-function runCounter(el){var target=Number(el.getAttribute("data-count")),from=Math.max(1,Math.round(target*.72)),start=null;el.textContent=from;function tick(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);el.textContent=Math.round(from+(target-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);else el.textContent=target;}requestAnimationFrame(tick);}
-if("IntersectionObserver" in window&&!reduced){var cio=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){runCounter(entry.target);cio.unobserve(entry.target);}});},{threshold:.5});counters.forEach(function(el){cio.observe(el);});}
-else{counters.forEach(function(el){el.textContent=el.getAttribute("data-count");});}
 
 var panels=Array.prototype.slice.call(document.querySelectorAll(".demo-panel"));
 var tabs=Array.prototype.slice.call(document.querySelectorAll(".demo-tab"));
